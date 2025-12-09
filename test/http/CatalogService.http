@@ -14,5 +14,5 @@ Authorization: Basic {{username}}:{{password}}
 Content-Type: application/json
 
 {
-  "newValue": "Updated Private Field Value"
+  "newValue": "New Value"
 }

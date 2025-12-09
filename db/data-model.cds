@@ -5,4 +5,5 @@ entity Books {
   title  : localized String;
   stock  : Integer;
   privateField : String @readonly;
+  nonPrivateField : String;
 }

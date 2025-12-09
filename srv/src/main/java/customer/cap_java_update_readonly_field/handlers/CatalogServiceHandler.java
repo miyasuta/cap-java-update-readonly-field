@@ -44,11 +44,12 @@ public class CatalogServiceHandler implements EventHandler {
 		Books book = Books.create();
 		book.setId(bookId);
 		book.setPrivateField(context.getNewValue());
+		book.setNonPrivateField(context.getEvent());
 
 		// Update using persistence service
 		CqnUpdate update = Update.entity(Books_.class).data(book);
-		db.run(update);
-		//service.run(update); // This does not update the read-only field
+		// db.run(update);
+		service.run(update); // This does not update the read-only field
 
 		// Get Updated Book
 		Books updatedBook = db.run(Select.from(Books_.class).byId(bookId)).single(Books.class);
