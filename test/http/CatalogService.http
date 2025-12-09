@@ -1,0 +1,18 @@
+@server=http://localhost:8080
+@username=authenticated
+@password=
+
+
+### Books
+# @name Books_GET
+GET {{server}}/odata/v4/CatalogService/Books
+Authorization: Basic {{username}}:{{password}}
+
+### Action
+POST {{server}}/odata/v4/CatalogService/Books(1)/CatalogService.updatePrivateField
+Authorization: Basic {{username}}:{{password}}
+Content-Type: application/json
+
+{
+  "newValue": "Updated Private Field Value"
+}
